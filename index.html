@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top 5 Motor Companies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #0d0d0d, #333);
+            color: #fff;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .hero {
+            width: 100%;
+            padding: 60px 20px;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover no-repeat;
+            background-attachment: fixed;
+            color: white;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+        .hero h1, .hero p {
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+        }
+        .hero p {
+            font-size: 20px;
+            margin-top: 10px;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+        }
+        .container {
+            width: 90%;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: 0.4s ease;
+            cursor: pointer;
+            border: 1px solid #e8e8e8;
+        }
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-color: #333;
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            background: #f9f9f9;
+            padding: 20px;
+        }
+        .card h2 {
+            padding: 15px;
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            color: #333;
+            border-bottom: 2px solid #ddd;
+        }
+        .card p {
+            padding: 15px;
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: center;
+            color: #555;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #0d0d0d, #222);
+            color: white;
+            margin-top: 60px;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #333;
+            padding-bottom: 15px;
+        }
+        .modal-header h2 {
+            font-size: 28px;
+            margin: 0;
+            color: #333;
+            font-weight: 700;
+        }
+        .close-btn {
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s ease;
+        }
+        .close-btn:hover {
+            color: #333;
+            transform: scale(1.2);
+        }
+        .modal-body {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        .modal-body h3 {
+            color: #333;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            border-left: 4px solid #333;
+            padding-left: 12px;
+        }
+        .modal-body p {
+            margin-bottom: 15px;
+            text-align: left;
+            line-height: 1.8;
+        }
+        .modal-body p strong {
+            color: #333;
+        }
+        .modal-body ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        .modal-body li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 25px;
+                max-width: 90%;
+            }
+            .modal-header h2 {
+                font-size: 24px;
+            }
+            .modal-body {
+                font-size: 15px;
+            }
+            .modal-body h3 {
+                font-size: 16px;
+            }
+            .modal-body ul {
+                margin-left: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .modal-content {
+                padding: 20px;
+                max-width: 95%;
+            }
+            .modal-header {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            .modal-header h2 {
+                font-size: 20px;
+            }
+            .close-btn {
+                width: 25px;
+                height: 25px;
+                font-size: 24px;
+            }
+            .modal-body {
+                font-size: 14px;
+            }
+            .modal-body h3 {
+                font-size: 15px;
+                margin-top: 15px;
+            }
+            .modal-body p {
+                margin-bottom: 12px;
+            }
+            .modal-body ul {
+                margin-left: 15px;
+            }
+            .modal-body li {
+                margin-bottom: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>Top 5 Motor Companies in the World</header>
+
+<div class="hero">
+    <h1>Explore the Leading Motor Giants</h1>
+    <p>Discover innovation, technology, and engineering excellence.</p>
+</div>
+
+<div class="container">
+
+    <div class="card" onclick="openModal('toyota')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Toyota.svg/250px-Toyota.svg.png" alt="Toyota" />
+        <h2>1. Toyota</h2>
+        <p>Toyota is a Japanese multinational automotive manufacturer, known for its reliability and innovation. It is one of the largest vehicle manufacturers in the world.</p>
+    </div>
+
+    <div class="card" onclick="openModal('volkswagen')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Volkswagen_logo_2019.svg/250px-Volkswagen_logo_2019.svg.png" alt="Volkswagen" />
+        <h2>2. Volkswagen</h2>
+        <p>Volkswagen, a German automotive giant, produces some of the most popular cars globally and owns brands like Audi, Porsche, and Lamborghini.</p>
+    </div>
+
+    <div class="card" onclick="openModal('mercedes')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Mercedes-Benz_Logo_2010.svg/250px-Mercedes-Benz_Logo_2010.svg.png" alt="Mercedes-Benz" />
+        <h2>3. Mercedes-Benz</h2>
+        <p>Mercedes-Benz is known for luxury vehicles, buses, and trucks. It stands for premium engineering and elegant design.</p>
+    </div>
+
+    <div class="card" onclick="openModal('bmw')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg" alt="BMW" />
+        <h2>4. BMW</h2>
+        <p>BMW is a German premium automotive company, offering high-performance cars and motorcycles with advanced technology.</p>
+    </div>
+
+    <div class="card" onclick="openModal('honda')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Honda_logo.svg/250px-Honda_logo.svg.png" alt="Honda" />
+        <h2>5. Honda</h2>
+        <p>Honda is a global leader in motorcycles and a major car manufacturer, known for fuel-efficient and durable vehicles.</p>
+    </div>
+
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Company Name</h2>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <!-- Content will be inserted here -->
+        </div>
+    </div>
+</div>
+
+<footer>Created by: Mohammad Zeeshan | Mini Project | HTML & CSS & JavaScripts</footer>
+
+<script>
+    const companyData = {
+        toyota: {
+            title: '1. Toyota',
+            content: `
+                <p><strong>Founded:</strong> 1937 | <strong>Headquarters:</strong> Japan</p>
+                <h3>Overview</h3>
+                <p>Toyota Motor Corporation is a Japanese multinational automotive manufacturer headquartered in Toyota, Japan. It is the world's largest automobile manufacturer by revenue and one of the most recognized brands globally.</p>
+                
+                <h3>Key Achievements</h3>
+                <ul>
+                    <li>Pioneered hybrid vehicle technology with the Prius</li>
+                    <li>World's largest car manufacturer by sales volume</li>
+                    <li>Known for exceptional reliability and quality</li>
+                    <li>Leader in fuel efficiency and environmental sustainability</li>
+                </ul>
+                
+                <h3>Popular Models</h3>
+                <ul>
+                    <li>Toyota Camry</li>
+                    <li>Toyota Corolla</li>
+                    <li>Toyota Prius (Hybrid)</li>
+                    <li>Toyota RAV4</li>
+                    <li>Toyota Tundra</li>
+                </ul>
+                
+                <h3>Innovation Focus</h3>
+                <p>Toyota is at the forefront of developing hydrogen fuel cell vehicles, autonomous driving technologies, and battery electric vehicles. The company's "Toyota New Global Architecture" ensures modern, efficient, and reliable vehicles.</p>
+            `
+        },
+        volkswagen: {
+            title: '2. Volkswagen',
+            content: `
+                <p><strong>Founded:</strong> 1937 | <strong>Headquarters:</strong> Germany</p>
+                <h3>Overview</h3>
+                <p>Volkswagen Group is one of the world's largest automobile manufacturers and the largest in Europe. The group owns numerous premium and mass-market brands across the globe.</p>
+                
+                <h3>Key Achievements</h3>
+                <ul>
+                    <li>Owner of multiple prestigious brands: Audi, Porsche, Lamborghini, Bentley, Bugatti</li>
+                    <li>Produces iconic models with global appeal</li>
+                    <li>Leading innovator in electric vehicle technology</li>
+                    <li>Strong presence in every major automotive market</li>
+                </ul>
+                
+                <h3>Popular Models</h3>
+                <ul>
+                    <li>Volkswagen Golf</li>
+                    <li>Volkswagen Passat</li>
+                    <li>Volkswagen Tiguan</li>
+                    <li>Audi A4 & A6</li>
+                    <li>Porsche 911</li>
+                </ul>
+                
+                <h3>Innovation Focus</h3>
+                <p>Volkswagen is heavily investing in electric vehicles with the ID. series, offering sustainable mobility without compromising performance. The group is committed to becoming carbon-neutral by 2050.</p>
+            `
+        },
+        mercedes: {
+            title: '3. Mercedes-Benz',
+            content: `
+                <p><strong>Founded:</strong> 1886 | <strong>Headquarters:</strong> Germany</p>
+                <h3>Overview</h3>
+                <p>Mercedes-Benz is a German luxury automobile manufacturer and one of the oldest automotive companies in the world. It is renowned for premium vehicles, advanced technology, and exceptional craftsmanship.</p>
+                
+                <h3>Key Achievements</h3>
+                <ul>
+                    <li>One of the world's oldest car manufacturers</li>
+                    <li>Synonymous with luxury and premium quality</li>
+                    <li>Pioneer in automotive safety features</li>
+                    <li>Leader in high-performance vehicle engineering</li>
+                </ul>
+                
+                <h3>Popular Models</h3>
+                <ul>
+                    <li>Mercedes-Benz C-Class</li>
+                    <li>Mercedes-Benz E-Class</li>
+                    <li>Mercedes-Benz S-Class (Flagship)</li>
+                    <li>Mercedes-AMG GT</li>
+                    <li>Mercedes-Benz G-Class</li>
+                </ul>
+                
+                <h3>Innovation Focus</h3>
+                <p>Mercedes-Benz is advancing electrification with their EQ brand, featuring luxury electric vehicles. The company continues to integrate AI, autonomous driving, and connected car technologies for superior driving experiences.</p>
+            `
+        },
+        bmw: {
+            title: '4. BMW',
+            content: `
+                <p><strong>Founded:</strong> 1916 | <strong>Headquarters:</strong> Germany</p>
+                <h3>Overview</h3>
+                <p>Bayerische Motoren Werke (BMW) is a German multinational corporation producing luxury vehicles and motorcycles. BMW is known for performance, innovation, and the famous motto "The Ultimate Driving Machine."</p>
+                
+                <h3>Key Achievements</h3>
+                <ul>
+                    <li>Pioneer in performance-oriented luxury vehicles</li>
+                    <li>Leading manufacturer of premium motorcycles</li>
+                    <li>Innovation in turbocharged engines and lightweight technology</li>
+                    <li>Strong reputation for driving dynamics and handling</li>
+                </ul>
+                
+                <h3>Popular Models</h3>
+                <ul>
+                    <li>BMW 3 Series</li>
+                    <li>BMW 5 Series</li>
+                    <li>BMW 7 Series (Flagship)</li>
+                    <li>BMW M Series (High-performance)</li>
+                    <li>BMW i8 (Electric)</li>
+                </ul>
+                
+                <h3>Innovation Focus</h3>
+                <p>BMW is investing heavily in electric mobility with the i-series, combining sustainability with performance. The company's focus on driver-centric technology and autonomous features defines modern luxury driving.</p>
+            `
+        },
+        honda: {
+            title: '5. Honda',
+            content: `
+                <p><strong>Founded:</strong> 1948 | <strong>Headquarters:</strong> Japan</p>
+                <h3>Overview</h3>
+                <p>Honda Motor Company is a Japanese multinational conglomerate manufacturing automobiles, motorcycles, and power equipment. Honda is the world's largest motorcycle manufacturer and a major automobile producer.</p>
+                
+                <h3>Key Achievements</h3>
+                <ul>
+                    <li>World's largest manufacturer of motorcycles and ATVs</li>
+                    <li>Known for fuel efficiency and engine reliability</li>
+                    <li>Pioneer in hybrid and fuel cell vehicle technology</li>
+                    <li>Strong global presence in over 190 countries</li>
+                </ul>
+                
+                <h3>Popular Models</h3>
+                <ul>
+                    <li>Honda Civic</li>
+                    <li>Honda Accord</li>
+                    <li>Honda CR-V</li>
+                    <li>Honda Odyssey (Minivan)</li>
+                    <li>Honda Gold Wing (Motorcycle)</li>
+                </ul>
+                
+                <h3>Innovation Focus</h3>
+                <p>Honda is committed to developing hydrogen fuel cell vehicles and electric vehicles under the "Honda Electrified" initiative. The company's philosophy of "The Power of Dreams" drives continuous innovation in mobility solutions.</p>
+            `
+        }
+    };
+
+    function openModal(company) {
+        const modal = document.getElementById('modal');
+        const data = companyData[company];
+        
+        document.getElementById('modalTitle').textContent = data.title;
+        document.getElementById('modalBody').innerHTML = data.content;
+        
+        modal.classList.add('active');
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('modal');
+        modal.classList.remove('active');
+    }
+
+    // Close modal when clicking outside the content
+    document.getElementById('modal').addEventListener('click', function(event) {
+        if (event.target === this) {
+            closeModal();
+        }
+    });
+</script>
+
+</body>
+</html>
